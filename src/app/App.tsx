@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen } from 'lucide-react';
 import { AppLink } from '../components/AppLink';
 import { Dialog } from '../components/Dialog';
@@ -36,19 +36,18 @@ export function App() {
   const readingReturnRoute = progress.completed ? GENESIS_HOME : QUIZ_ROUTE;
   const readingReturnLabel = progress.completed ? '返回測驗首頁' : Object.keys(progress.answers).length > 0 ? '繼續測驗' : '開始測驗';
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const change = () => { setRoute(readRoute()); window.scrollTo({ top: 0, behavior: 'instant' }); };
     window.addEventListener('popstate', change);
     return () => window.removeEventListener('popstate', change);
   }, []);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (isResult && !character) { navigate(GENESIS_HOME, true); return; }
     if (isProfile && !profile) { navigate(CHARACTERS_ROUTE, true); return; }
     if (!isBooks && !isQuiz && !isResult && !isPeople && !isProfile && route !== GENESIS_HOME) { navigate('/', true); return; }
     if (isQuiz && progress.completed) { navigate(RESULT_ROUTE, true); return; }
     document.title = `${isBooks ? '選擇書卷' : isPeople ? `${genesisBook.name}・本次測驗人物` : isProfile && profile ? `${profile.name}・人物介紹` : isQuiz ? `${genesisBook.name}・探索旅程` : isResult && character ? `${character.name}・你的配對結果` : genesisBook.gameTitle} | Bible Discovery`;
-    const timer = window.setTimeout(() => document.getElementById('page-title')?.focus({ preventScroll: true }), 30);
-    return () => window.clearTimeout(timer);
+    document.getElementById('page-title')?.focus({ preventScroll: true });
   }, [route, progress.questionIndex, progress.completed, isQuiz, isResult, isBooks, isPeople, isProfile, profile, character]);
 
   function update(next: QuizProgress) { setProgress(next); setSaved(localProgressRepository.save(next)); }

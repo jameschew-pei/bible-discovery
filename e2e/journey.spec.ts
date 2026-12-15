@@ -86,7 +86,9 @@ test('鍵盤操作、對話框焦點與損毀進度', async ({ page }) => {
   await expect(page.getByRole('button', { name: '隱私與儲存', exact: true })).toBeFocused();
   await page.getByRole('button', { name: '開始探索', exact: true }).click();
   const radio = page.getByRole('radio').first();
-  await radio.focus(); await page.keyboard.press('Space');
+  await radio.focus();
+  await expect(radio).toBeFocused();
+  await page.keyboard.press('Space');
   await expect(radio).toBeChecked();
   await page.keyboard.press('ArrowDown');
   await expect(page.getByRole('radio').nth(1)).toBeChecked();
