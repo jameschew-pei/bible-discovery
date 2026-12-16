@@ -33,6 +33,7 @@ test('所有人物介紹可直接開啟，並有故事、聖言與參閱章節',
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(character.name);
     await expect(page.getByText(character.story, { exact: true })).toBeVisible();
     await expect(page.getByRole('region', { name: '聖言同行' })).toContainText(character.scripture.text);
+    await expect(page.getByText(character.scripture.context, { exact: true })).toBeVisible();
     await expect(page.locator('.story-reference')).toHaveAttribute('href', character.storySource);
     expect(await page.locator('body').evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
   }

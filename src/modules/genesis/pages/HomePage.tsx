@@ -1,6 +1,6 @@
 import { ArrowRight, BookOpen, Clock3, Compass, RefreshCw, Sparkles } from 'lucide-react';
 import { AppLink } from '../../../components/AppLink';
-import { CHARACTERS_ROUTE, RESULT_ROUTE } from '../../../lib/navigation';
+import { CHARACTERS_ROUTE, RESULT_ROUTE, CHALLENGE_HOME } from '../../../lib/navigation';
 import { genesisBook } from '../../books';
 import { characterSeries } from '../../series';
 import { journeyArt } from '../../../lib/assets';
@@ -29,6 +29,7 @@ export function HomePage({ progress, start, restart }: { progress: QuizProgress;
       </div>
       <span className="art-caption">曠野之上，故事正要開始。</span>
     </section>
+    <section className="challenge-entry" aria-labelledby="challenge-entry-title"><div className="challenge-entry-icon"><BookOpen size={26} strokeWidth={1.4} /></div><div><span className="eyebrow">另一種探索，新的發現</span><h2 id="challenge-entry-title">創世紀・聖經挑戰</h2><p>記得多少故事細節？每次隨機 20 題，看看你的讀經收穫。</p></div><AppLink to={CHALLENGE_HOME} className="button button-outline">進入聖經挑戰<ArrowRight size={17} /></AppLink></section>
     <div className="genesis-home-note"><p>沒有標準答案，選擇最貼近你當下想法的回應就好。</p><span>人物配對僅供趣味探索與生活反省，不是心理診斷、信德評估或人格鑑定。</span></div>
   </div>;
 }

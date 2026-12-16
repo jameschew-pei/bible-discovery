@@ -3,6 +3,7 @@ export const GENESIS_HOME = '/genesis';
 export const QUIZ_ROUTE = '/genesis/quiz';
 export const RESULT_ROUTE = '/genesis/result';
 export const CHARACTERS_ROUTE = '/genesis/characters';
+export { CHALLENGE_HOME, CHALLENGE_PLAY, CHALLENGE_RESULT, CHALLENGE_REVIEW, challengeRoutes } from '../modules/genesis/challenge/routes';
 export const characterRoute = (id: string) => `${CHARACTERS_ROUTE}/${id}`;
 
 export function routeHref(route: string) {

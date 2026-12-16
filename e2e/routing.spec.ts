@@ -36,8 +36,8 @@ test('十三位人物直接連結、經文與圖片匯出皆完整', async ({ pa
     await expect(scripture.getByRole('link')).toHaveAttribute('href', character.scripture.sourceUrl);
     await expect(page.getByText(/原型|暫時測試|待提供|模型/)).toHaveCount(0);
     await expect(page.getByText('經文來源：方濟會思高讀經推廣中心', { exact: true })).toHaveCount(0);
-    await scripture.getByText('這句聖言的背景', { exact: true }).click();
-    await expect(scripture).toContainText(character.scripture.context);
+    await expect(scripture.locator('details')).toHaveAttribute('open', '');
+    await expect(scripture.getByText(character.scripture.context, { exact: true })).toBeVisible();
     const downloaded = page.waitForEvent('download');
     await page.getByRole('button', { name: '下載結果卡' }).click();
     const file = await downloaded;

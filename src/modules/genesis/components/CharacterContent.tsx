@@ -5,7 +5,7 @@ export function CharacterScripture({ character }: { character: Character }) {
   return <section className="scripture-box scripture-feature" aria-label="聖言同行">
     <span className="detail-label"><BookOpen size={17} />給你的一句聖言</span>
     <blockquote><p>「{character.scripture.text}」</p><cite><a href={character.scripture.sourceUrl} target="_blank" rel="noopener noreferrer">{character.scripture.reference}{character.scripture.excerpt ? '（節錄）' : ''}・思高譯本 ↗</a></cite></blockquote>
-    <details className="scripture-background"><summary>這句聖言的背景</summary><p className="scripture-context">{character.scripture.context}</p></details>
+    <details className="scripture-background" open><summary>這句聖言的背景</summary><p className="scripture-context">{character.scripture.context}</p></details>
   </section>;
 }
 

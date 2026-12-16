@@ -2,11 +2,26 @@
 
 以故事、選擇與反省，走進天主教聖經的互動遊戲。「聖經人物相遇」系列的首卷「創世紀・人物相遇」提供 15 道情境題、十三位人物配對，以及每位人物的一句思高聖經聖言。
 
-公開入口：[創世紀・人物相遇](https://jameschew-pei.github.io/bible-discovery/genesis/) · [書卷選擇](https://jameschew-pei.github.io/bible-discovery/)。
+公開入口：[創世紀・人物相遇](https://jameschew-pei.github.io/bible-discovery/genesis/) · [創世紀・聖經挑戰](https://jameschew-pei.github.io/bible-discovery/genesis/challenge/) · [書卷選擇](https://jameschew-pei.github.io/bible-discovery/)。
 
 網站由 jameschew.pei 個人製作。頁尾、分享文字、結果卡統一使用「個人製作，供聖經探索、讀經交流與生活反省之用。」及「非教會官方平台，內容僅供參考與交流。」，共用 project.ts 的 personalNotice 與 referenceNotice。Instagram 放在說明下方；頁尾版權署名旁保留小型 Instagram 連結。人物介紹僅涵蓋本次測驗選入的人物。
 
 小組分享方式與可自行貼上的介紹文字見 [SHARING.md](SHARING.md)，本次檢查紀錄見 [REVIEW.md](REVIEW.md)。
+
+## 創世紀・聖經挑戰
+
+創世紀首頁另提供知識測驗入口。本機網址：<http://127.0.0.1:5174/bible-discovery/genesis/challenge>。
+
+- 題庫 120 題，分為世界的起初、亞巴郎與盟約、依撒格及雅各伯家族、若瑟與兄弟四區，各 30 題。
+- 每輪各區抽 5 題，共 20 題；固定 12 題基礎、6 題理解、2 題進階。每個事件最多 2 題，題目和選項都會洗牌，同事件題目不相鄰。
+- 每題 5 分，滿分 100 分，不倒扣。交卷前可返回改答；交卷後顯示總分、各區答對數、全部解析及錯題篩選。
+- 成績頁的「帶走一句聖言」從 20 句創世紀思高聖言隨機抽選，與分數無關；同一輪保留原句，下一輪避開前一句。每句附章節及預設展開的背景，資料集中於 `data/challengeScriptures.ts`。
+- 可不限次重測；在區塊與難度配額內，優先抽未遇過或較久以前遇過的題目。
+- 題目、選項順序、答案、頁碼與抽題紀錄各自保存在 `bible-discovery:genesis:challenge`，與人物相遇的儲存互不影響。頁尾可單獨清除目前遊戲的紀錄。
+- `src/modules/genesis/data/challengeQuestions.ts` 管理題目、答案、故事事件及經文依據；`challenge/engine.ts` 管理抽題與計分；`challenge/storage.ts` 提供可替換的 repository。
+- 每區資料依序為 18 題基礎、9 題理解、3 題進階。修改題庫時須維持配額與事件分散，並遞增 `CHALLENGE_VERSION`，避免舊進度對上新答案。
+
+新增路徑為 `/genesis/challenge`、`/genesis/challenge/play`、`/genesis/challenge/result`、`/genesis/challenge/review`；均產生 GitHub Pages 靜態入口。內容核對紀錄見 [CONTENT.md](CONTENT.md)。
 
 ## 本機使用
 
@@ -35,11 +50,13 @@ npm run dev
 
 本遊戲供趣味探索與生活反省，不是心理診斷、信德評估或人格鑑定。人物描述取自故事的一部分，不代表對整個人物或使用者作出定論。
 
+聖言背景預設展開。全站主要中文內容約 18px 起、輔助資訊至少 16px，採 rem 支援瀏覽器大字設定；窄螢幕及兩倍文字可正常重排，人物列表摘要完整顯示。
+
 ## 內容與聖言
 
 所有人物名稱與經文採用天主教思高聖經用詞。十三位人物均有經文短句、章節、原來語境、來源連結，以及人物故事的參閱章節。人物故事取自創世紀；陪伴的聖言可按主題選自思高聖經其他書卷，以簡短、易理解為優先。節錄會標示「節錄」，不把其他書卷的話誤稱為人物說的話。生活反省與聖經原文分開呈現。
 
-來源紀錄保留於 [CONTENT.md](CONTENT.md)，不在遊戲或結果卡顯示機構來源文字；畫面保留章節與思高譯本，經文背景可自行展開閱讀。中文經文版權屬 Studium Biblicum O.F.M.，引用經文不代表已取得對整個遊戲的教會審批或背書。
+來源紀錄保留於 [CONTENT.md](CONTENT.md)，不在遊戲或結果卡顯示機構來源文字；畫面保留章節與思高譯本，經文背景預設展開，進入頁面即可閱讀。中文經文版權屬 Studium Biblicum O.F.M.，引用經文不代表已取得對整個遊戲的教會審批或背書。
 
 ## 目錄與維護
 
